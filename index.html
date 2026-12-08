@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>مراجع حسابات TikTok</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--muted:#aab4c8;--line:#29344d;--accent:#ff3158;--cyan:#25d5e8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#1b2947 0,#0b1020 48%);color:#f7f8fc;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+main{width:min(100% - 28px,620px);margin:28px auto 48px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:grid;place-items:center;font-size:24px;font-weight:900}
+h1{font-size:21px;margin:0} .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.card{background:rgba(21,29,49,.94);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0003}
+h2{font-size:16px;margin:0 0 13px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#0c1426;color:white;padding:13px;font:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--cyan)}
+button,.linkbtn{border:0;border-radius:12px;padding:12px 15px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.primary{background:linear-gradient(100deg,var(--accent),#e11d48);color:white;width:100%;margin-top:11px}
+.secondary{background:#26334d;color:white}
+.ghost{background:transparent;border:1px solid var(--line);color:#dce5f5}
+.danger{color:#ff9baa;background:#492132}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.row>*{flex:1}
+.account{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.account:last-child{border-bottom:0}
+.name{font-weight:700;overflow-wrap:anywhere}
+.status{font-size:12px;color:var(--muted);margin-top:3px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{padding:8px 10px;font-size:12px}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:18px 5px}
+.notice{font-size:12px;line-height:1.8;color:var(--muted)}
+.pill{display:inline-block;background:#12343e;color:#7de7f2;border-radius:99px;padding:4px 9px;font-size:11px}
+footer{text-align:center;color:#8290a8;font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="logo">T</div>
+  <div><h1>مراجع حسابات TikTok</h1><div class="sub">أداة شخصية لتنظيم الحسابات ومراجعتها</div></div>
+</header>
+
+<section class="card">
+  <h2>إضافة حساب للمراجعة</h2>
+  <label for="username">اسم المستخدم في تيك توك</label>
+  <input id="username" maxlength="50" placeholder="مثال: username أو @username" autocomplete="off">
+  <button class="primary" id="add">＋ إضافة إلى القائمة</button>
+  <p class="notice">أضف الحسابات التي تريد مراجعتها. لا تقوم هذه الأداة بحظر الحسابات أو إرسال بلاغات تلقائية.</p>
+</section>
+
+<section class="card">
+  <div class="row" style="align-items:center">
+    <h2 style="margin:0;flex:1">قائمة المراجعة</h2>
+    <span class="pill" id="count">0 حساب</span>
+  </div>
+  <div id="list"><div class="empty">لم تضف أي حساب بعد.</div></div>
+</section>
+
+<section class="card">
+  <h2>روابط تيك توك الرسمية</h2>
+  <div class="row">
+    <a class="linkbtn secondary" href="https://www.tiktok.com/legal/report/feedback" target="_blank" rel="noopener">مركز الإبلاغ</a>
+    <a class="linkbtn ghost" href="https://support.tiktok.com/" target="_blank" rel="noopener">مركز المساعدة</a>
+  </div>
+  <p class="notice">استخدم الإبلاغ فقط عند وجود مخالفة فعلية، واتبع تعليمات تيك توك. لا تكرر البلاغات ولا تستهدف الحسابات لمجرد الاختلاف معها.</p>
+</section>
+
+<footer>تحفظ القائمة على هذا الجهاز فقط باستخدام التخزين المحلي.</footer>
+</main>
+<script>
+const key='tiktok-review-list-v1';
+let accounts=[];
+try{accounts=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(accounts))accounts=[];}catch{accounts=[];}
+const input=document.getElementById('username');
+const list=document.getElementById('list');
+const count=document.getElementById('count');
+function save(){localStorage.setItem(key,JSON.stringify(accounts));render();}
+function render(){
+ count.textContent=accounts.length+' حساب';
+ list.replaceChildren();
+ if(!accounts.length){const e=document.createElement('div');e.className='empty';e.textContent='لم تضف أي حساب بعد.';list.append(e);return;}
+ accounts.forEach((a,i)=>{
+  const item=document.createElement('div');item.className='account';
+  const info=document.createElement('div');
+  const name=document.createElement('div');name.className='name';name.textContent='@'+a.username;
+  const status=document.createElement('div');status.className='status';status.textContent=a.note||'بانتظار المراجعة';
+  info.append(name,status);
+  const actions=document.createElement('div');actions.className='actions';
+  const open=document.createElement('button');open.className='secondary';open.textContent='فتح';open.onclick=()=>window.open('https://www.tiktok.com/@'+encodeURIComponent(a.username),'_blank','noopener');
+  const mark=document.createElement('button');mark.className='ghost';mark.textContent=a.reviewed?'إلغاء المراجعة':'تمت المراجعة';mark.onclick=()=>{accounts[i].reviewed=!accounts[i].reviewed;accounts[i].note=accounts[i].reviewed?'تمت المراجعة':'بانتظار المراجعة';save();};
+  const del=document.createElement('button');del.className='danger';del.textContent='حذف';del.onclick=()=>{accounts.splice(i,1);save();};
+  actions.append(open,mark,del);item.append(info,actions);list.append(item);
+ });
+}
+document.getElementById('add').addEventListener('click',()=>{
+ const username=input.value.trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?tiktok\.com\/@/,'').replace(/\/.*$/,'');
+ if(!username){input.focus();return;}
+ if(!/^[A-Za-z0-9._]{2,50}$/.test(username)){alert('اكتب اسم مستخدم صحيحًا.');return;}
+ if(accounts.some(a=>a.username.toLowerCase()===username.toLowerCase())){alert('هذا الحساب موجود في القائمة بالفعل.');return;}
+ accounts.unshift({username,reviewed:false,note:'بانتظار المراجعة'});input.value='';save();
+});
+input.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('add').click();});
+render();
+</script>
+</body>
+</html>
